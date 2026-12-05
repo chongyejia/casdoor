@@ -19,6 +19,13 @@ if (!fs.existsSync(sourceDir)) {
   process.exit(1);
 }
 
+const entryHtml = path.join(sourceDir, "index.html");
+if (!fs.existsSync(entryHtml)) {
+  // eslint-disable-next-line no-console
+  console.error(`Entry HTML asset "${entryHtml}" does not exist.`);
+  process.exit(1);
+}
+
 // Left behind by an earlier run that was interrupted between the two renames.
 if (fs.existsSync(backupDir)) {
   if (fs.existsSync(targetDir)) {
